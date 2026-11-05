@@ -75,6 +75,7 @@ class ShiftCandidatesTest extends TestCase
 
         $this->assertSame('Free', ShiftCandidates::for($shift)->first()['name']);
         $this->assertTrue($rows['Red']['blocked']);
+        $this->assertSame(1, $rows['Red']['unavailable_hours']);
         $this->assertSame('no', $rows['Away']['presence']);
         $this->assertTrue($rows['Away']['blocked']);
         $this->assertSame('Shift 11:00', $rows['Double']['conflict']['name']);

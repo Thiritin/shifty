@@ -20,6 +20,7 @@ interface Candidate extends Person {
     shift_count: number
     shifts_expected: number | null
     status: 'green' | 'red' | 'neutral'
+    unavailable_hours: number
     available_hours: number
     total_hours: number
     presence: 'yes' | 'partly' | 'no' | 'unknown'
@@ -61,7 +62,7 @@ const presenceLabel: Record<Candidate['presence'], string> = {
     unknown: 'Dates not set',
 }
 
-const reasons = (c: Candidate) => [c.status === 'red' && 'Marked unavailable', c.presence === 'no' && 'Not on site'].filter((r) => r !== false)
+const reasons = (c: Candidate) => [c.status === 'red' && `Unavailable for ${c.unavailable_hours} of ${c.total_hours} hours`, c.presence === 'no' && 'Not on site'].filter((r) => r !== false)
 
 const run = (visit: (opts: object) => void) => {
     processing.value = true

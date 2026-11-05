@@ -80,6 +80,7 @@ class ShiftCandidates
                 'shifts_expected' => $user->shifts_expected,
                 'status' => $status,
                 'available_hours' => $statuses->filter(fn ($s) => $s === 'available')->count(),
+                'unavailable_hours' => $statuses->filter(fn ($s) => $s === 'unavailable')->count(),
                 'total_hours' => $hours->count(),
                 'presence' => $presence,
                 'conflict' => $conflict,
